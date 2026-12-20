@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="475" viewBox="0 0 640 475" fill="none">
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" stroke="#bfd3eb" stroke-opacity=".13"/></pattern><linearGradient id="glass" x1="0" x2="1" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#779fdd" stop-opacity=".25"/><stop offset="1" stop-color="#77a6d9" stop-opacity=".05"/></linearGradient></defs>
+<path fill="#142547" d="M0 0h640v475H0z"/><path fill="url(#grid)" d="M0 0h640v475H0z"/>
+<g stroke="#c4dcf0" stroke-width="1" opacity=".4"><path d="M99 77h442M99 68v17m442-17v17M81 105v270m-9-270h17m-17 270h17"/><path stroke-dasharray="3 4" d="M319 82v324M88 241h462"/></g>
+<g fill="#c6d9f4" font-family="monospace" font-size="12" letter-spacing="2"><text x="100" y="58">СХЕМА КВАРТИРЫ</text><text x="469" y="58">ЧЕРТЁЖ 01</text><text x="100" y="421">АЛЕКСАНДР / МАСТЕР НА ЧАС</text></g>
+<path d="M100 106h440v269H100z" fill="#21365e" stroke="#a9c5e8" stroke-width="4"/>
+<path d="M98 104h444v273H98z" stroke="#e0ecfc" stroke-width="2"/>
+<path d="M116 122h197v104H116zM329 122h195v104H329zM116 255h197v104H116zM329 255h195v104H329z" fill="url(#glass)" stroke="#97b9e2" stroke-opacity=".45"/>
+<g stroke="#a9c5e8" stroke-width="4"><path d="M321 107v120m0 29v118M102 240h130m27 0h111m27 0h142"/></g>
+<g stroke="#8cafda" stroke-width="1.5" opacity=".8"><path d="M232 240v-27a27 27 0 0 1 27 27m111 0v27a27 27 0 0 0 27-27M321 227h-28a28 28 0 0 0 28 29"/><path d="M130 145h155v51H130zM346 137h160v49H346zM132 274h149v54H132zM343 273h164v68H343z"/></g>
+<g stroke="#d8e8fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M144 168h54v12h-54zm27 0v-12h14v6m40-6h43v27h-43z"/><circle cx="248" cy="170" r="7"/><path d="M359 172h35m-28 0v-13h21v13m-11-13v-10m43-4h33v33h-33z"/><circle cx="435" cy="161" r="9"/><path d="M469 148v24m12-24v24M141 283h52v36h-52zm65 1h55v36h-55z"/><circle cx="167" cy="304" r="10"/><path d="M213 309h41m-41-14h41M354 288h136v39H354zm45 1v37m46-37v37m-68-20h7m32 0h7m34 0h7"/></g>
+<g fill="#e6f0ff" opacity=".75" font-family="monospace" font-size="11" letter-spacing="1"><text x="125" y="218">01 / ВОДА</text><text x="338" y="218">02 / СВЕТ</text><text x="125" y="349">03 / ТЕХНИКА</text><text x="338" y="349">04 / МЕБЕЛЬ</text></g>
+</svg>
