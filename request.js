@@ -15,7 +15,7 @@ function render(){
     photo.checked&&'При необходимости приложу фото в этом чате.'
   ].filter(Boolean);
   output.value=lines.length?'Здравствуйте. Хотелось бы уточнить возможность выезда.\n\n'+lines.join('\n'):'Выберите услугу, район или опишите задачу. Здесь появится текст.';
-  copy.disabled=!lines.length;
+  copy.disabled=!(service.value||task.value.trim());
   status.textContent='';
 }
 for(const field of [service,area,task,when,photo])field.addEventListener('input',render);
