@@ -1,18 +1,31 @@
-'use strict';
+"use strict";
 (() => {
-  const fig = document.getElementById('plan');
+  const photo = document.querySelector(".hero-photo");
+  if (photo) {
+    const ready = () => { if (photo.naturalWidth) photo.classList.add("is-loaded"); };
+    photo.addEventListener("load", ready, {once:true});
+    if (photo.complete) ready();
+  }
+
+  const fig = document.getElementById("plan");
   if (!fig) return;
-  const items = [
-    ['plumbing','Смеситель, раковина или фильтр: укажите, что нужно заменить.'],
-    ['electrical','Розетка, выключатель или светильник: укажите, сколько точек нужно проверить.'],
-    ['appliances','Стиральная машина: напишите модель и опишите место подключения.'],
-    ['furniture','Мебель: назовите предмет и деталь, которая требует ремонта.']
-  ];
-  const btns = [...fig.querySelectorAll('[data-point]')];
-  btns.forEach((b,i) => b.addEventListener('click', () => {
-    fig.dataset.active = String(i+1);
-    btns.forEach((button,j) => button.setAttribute('aria-pressed',String(j===i)));
-    document.getElementById('diagram-caption').textContent = items[i][1];
-    document.getElementById('plan-link').href = 'request.html?service=' + items[i][0];
-  }));
+  const items = {
+    1: ["plumbing", "Смеситель, раковина или фильтр: укажите, что нужно заменить."],
+    2: ["electrical", "Светильник, розетка или выключатель: напишите, что нужно установить или проверить и в каком количестве."],
+    3: ["appliances", "Стиральная машина: напишите модель и опишите место подключения."],
+    4: ["furniture", "Шкаф или другая мебель: назовите предмет и укажите, нужна сборка или ремонт."]
+  };
+  const buttons = fig.querySelectorAll("button[data-point]");
+  const caption = document.getElementById("diagram-caption");
+  const link = document.getElementById("plan-link");
+  fig.addEventListener("click", event => {
+    const button = event.target.closest("button[data-point]");
+    if (!button || !fig.contains(button)) return;
+    const id = button.dataset.point;
+    if (!items[id] || fig.dataset.active === id) return;
+    fig.dataset.active = id;
+    for (const other of buttons) other.setAttribute("aria-pressed", String(other.dataset.point === id));
+    caption.textContent = items[id][1];
+    link.href = "request.html?service=" + items[id][0];
+  });
 })();
