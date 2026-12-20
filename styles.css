@@ -42,10 +42,6 @@ footer{background:#e7e6db;border-top:1px solid var(--line)}.foot{padding-block:3
 .works-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:10px 17px;border-radius:6px;border:1px solid #d5c9b0;background:#292923c9;color:#fff9e9;font-weight:700;line-height:1.25;text-decoration:none}
 .works-cta svg{width:20px;height:20px;flex:none}
 .works-cta:hover{background:#fff1d2;color:#292b26;border-color:#fff1d2}
-@media (prefers-reduced-motion:no-preference){
- .hero-photo.is-loaded{transform-origin:68% 52%;animation:workshop-settle 1.2s cubic-bezier(.22,.6,.35,1) 1}
- @keyframes workshop-settle{from{transform:translate3d(-.6%,.3%,0) scale(1.12)}to{transform:none}}
-}
 @media(max-width:700px){
  .plan-layout{row-gap:18px}
  .plan-intro,#plan,.plan-interaction{grid-column:1;grid-row:auto}
@@ -56,3 +52,11 @@ footer{background:#e7e6db;border-top:1px solid var(--line)}.foot{padding-block:3
  .works-cta svg{width:18px;height:18px}
 }
 @media(max-width:350px){.hero-actions{gap:6px}.hero-actions .button,.works-cta{padding-inline:9px}.hero-actions .button svg{display:none}.plan-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* The bench stays still. Its native-size cutouts follow scroll in photo coordinates. */
+.hero-stage{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;container-type:size;visibility:hidden}
+.hero-stage.is-ready{visibility:visible}
+.hero-stage>svg{position:absolute;display:block;width:max(100cqw,150cqh);height:auto;max-width:none;left:55%;top:52%;transform:translate(-55%,-52%)}
+@media(max-width:700px){.hero-stage>svg{left:63%;top:50%;transform:translate(-63%,-50%)}}
+@media(prefers-reduced-motion:reduce){.hero-stage{display:none}}
+@media(max-width:700px){.hero-photo{object-position:72% center}.hero-stage>svg{left:72%;transform:translate(-72%,-50%)}}

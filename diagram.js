@@ -1,11 +1,5 @@
 "use strict";
 (() => {
-  const photo = document.querySelector(".hero-photo");
-  if (photo) {
-    const ready = () => { if (photo.naturalWidth) photo.classList.add("is-loaded"); };
-    photo.addEventListener("load", ready, {once:true});
-    if (photo.complete) ready();
-  }
 
   const fig = document.getElementById("plan");
   if (!fig) return;
